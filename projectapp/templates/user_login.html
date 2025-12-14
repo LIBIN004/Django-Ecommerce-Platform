@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Login</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #101820, #1f2933);
+      overflow: hidden;
+    }
+
+    /* ===== Animation ===== */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== Card Container ===== */
+    .login-container {
+      background: #1b1f27;
+      padding: 50px 45px;
+      border-radius: 14px;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+      width: 370px;
+      text-align: center;
+      transition: all 0.3s ease-in-out;
+      border-top: 3px solid #d4af37;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .login-container:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
+    }
+
+    /* ===== Title ===== */
+    .login-container h2 {
+      color: #f1c40f;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* ===== Input Fields ===== */
+    .login-container input[type="text"],
+    .login-container input[type="password"] {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0 20px;
+      border: 1px solid #2c3440;
+      border-radius: 8px;
+      background: #262c36;
+      color: #eaeaea;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+
+    .login-container input[type="text"]:focus,
+    .login-container input[type="password"]:focus {
+      border-color: #d4af37;
+      background: #2f3640;
+      outline: none;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+    }
+
+    /* ===== Submit Button ===== */
+    .login-container input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #d4af37, #b8860b);
+      color: #1a1a1a;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .login-container input[type="submit"]:hover {
+      background: linear-gradient(90deg, #f1c40f, #daa520);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+      transform: scale(1.02);
+    }
+
+    /* ===== Error message ===== */
+    .error {
+      color: #ff4d4d;
+      margin-top: 15px;
+      font-size: 14px;
+      background: rgba(255, 77, 77, 0.1);
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    /* ===== Footer Links ===== */
+    .login-footer {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .login-footer a {
+      color: #f1c40f;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .login-footer a:hover {
+      color: #ffda66;
+      text-decoration: underline;
+    }
+
+    /* ===== Responsive Design ===== */
+    @media (max-width: 768px) {
+      .login-container {
+        width: 80%;
+        padding: 40px 35px;
+      }
+      .login-container h2 {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 20px;
+      }
+      .login-container {
+        width: 100%;
+        padding: 35px 25px;
+        border-radius: 10px;
+      }
+      .login-container h2 {
+        font-size: 20px;
+        margin-bottom: 25px;
+      }
+      .login-container input[type="text"],
+      .login-container input[type="password"] {
+        font-size: 14px;
+        padding: 10px 12px;
+      }
+      .login-container input[type="submit"] {
+        font-size: 15px;
+        padding: 10px;
+      }
+      .login-footer {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form class="login-container" action="/user_login" method="post">
+    {% csrf_token %}
+    <h2>Welcome Back</h2>
+
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+
+    <input type="submit" value="Login">
+
+    {% if m1 %}
+      <div class="error">{{ m1 }}</div>
+    {% endif %}
+
+    <div class="login-footer">
+      <p>Don’t have an account? <a href="/user_sign">Sign up</a></p>
+    </div>
+  </form>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Staff</title>
+<style>
+  body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #f9fbfd, #eef2f6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    margin: 0;
+  }
+
+  .form-container {
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    padding: 27px 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 420px;
+    color: #fff;
+    animation: fadeIn 1s ease-in;
+  }
+
+  .form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #ecf0f1;
+    border-bottom: 2px solid #1abc9c;
+    padding-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group label {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #ecf0f1;
+    font-weight: 500;
+  }
+
+  .form-group input {
+    padding: 10px 12px;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    color: #2c3e50;
+  }
+
+  .form-group input:focus {
+    box-shadow: 0 0 8px #1abc9c;
+    transform: scale(1.02);
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #1abc9c;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(26,188,156,0.4);
+  }
+
+  .submit-btn:hover {
+    background: #16a085;
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .form-container {
+      padding: 25px 20px;
+      width: 95%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Create Staff</h2>
+  <form action="/staff_signs" method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter Name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="staffid">Staff ID</label>
+      <input type="text" id="staffid" name="staffid" placeholder="Enter Staff ID" required>
+    </div>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Enter Username" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter Email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter Password" required>
+    </div>
+
+    <div class="form-group">
+      <label for="created_at">Created At</label>
+      <input type="datetime-local" id="created_at" name="created_at" required>
+    </div>
+
+    <input type="submit" class="submit-btn" value="Create Staff">
+  </form>
+</div>
+
+</body>
+</html>

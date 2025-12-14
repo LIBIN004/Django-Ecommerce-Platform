@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vendor Management</title>
+<style>
+  body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #f9fbfd, #eef2f6);
+    margin: 0;
+    padding: 0;
+    color: #2c3e50;
+  }
+
+  /* Sticky Navbar */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #2c3e50, #34495e);
+    padding: 14px 25px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .navbar .brand {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .navbar .brand:hover {
+    transform: scale(1.05);
+  }
+
+  .navbar .nav-links {
+    display: flex;
+    gap: 15px;
+    margin-left: 20px;
+  }
+
+  .navbar .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 6px;
+    transition: background 0.3s, transform 0.2s;
+    background: #1abc9c;
+    box-shadow: 0 2px 5px rgba(26, 188, 156, 0.4);
+  }
+
+  .navbar .nav-links a:hover {
+    background: #16a085;
+    transform: translateY(-2px);
+  }
+
+  /* Search */
+  .navbar form {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+    flex: 1;
+    max-width: 400px;
+    justify-content: center;
+  }
+
+  .navbar form input[type="search"] {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .navbar form input[type="submit"] {
+    background: #1abc9c;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 0 6px 6px 0;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(26, 188, 156, 0.4);
+  }
+  .navbar form input[type="submit"]:hover {
+    background: #16a085;
+    transform: translateY(-2px);
+  }
+
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin: 30px 0 20px;
+    font-size: 28px;
+    letter-spacing: 1px;
+  }
+
+  /* Table */
+  table {
+    width: 95%;
+    margin: auto;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease-in;
+  }
+  thead {
+    background: linear-gradient(90deg, #2c3e50, #34495e);
+    color: #fff;
+  }
+  th, td {
+    text-align: left;
+    padding: 14px 16px;
+  }
+  th {
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+  tbody tr:nth-child(even) {
+    background: #f8fafd;
+  }
+  tbody tr:hover {
+    background: #ecf5ff;
+    transform: scale(1.01);
+    transition: all 0.2s ease-in-out;
+  }
+  td {
+    font-size: 14px;
+    color: #333;
+  }
+
+  /* Buttons */
+  .action-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-right: 6px;
+  }
+  .update-btn {
+    background: #1abc9c;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(26, 188, 156, 0.4);
+  }
+  .update-btn:hover {
+    background: #16a085;
+    transform: translateY(-2px);
+  }
+  .delete-btn {
+    background: #e74c3c;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(231, 76, 60, 0.4);
+  }
+  .delete-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .navbar { flex-direction: column; align-items: stretch; }
+    .navbar form { margin: 10px 0; width: 100%; }
+    table { border: 0; }
+    thead { display: none; }
+    tbody tr {
+      display: block;
+      margin-bottom: 20px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      padding: 15px;
+    }
+    td {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    td:last-child { border-bottom: 0; }
+    td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: #2c3e50;
+      flex: 1;
+    }
+    td span {
+      flex: 1;
+      text-align: right;
+      color: #555;
+    }
+    td.actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      border: none;
+      padding-top: 10px;
+    }
+    td.actions::before {
+      content: "Action";
+      font-weight: 600;
+      color: #2c3e50;
+      margin-right: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <a href="/adminhome" class="brand">Vendor Management</a>
+  <div class="nav-links">
+    <a href="/vendor_list">Data</a>
+    <a href="/createvendor">Add Vendor</a>
+    <a href="/adminhome">Home</a>
+  </div>
+  <form action="/search_vendor">
+    <input type="search" name="vendorid" placeholder="Search by Vendor ID">
+    <input type="submit" value="Search">
+  </form>
+</div>
+
+<h1>Vendor List</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Vendor ID</th>
+      <th>Email</th>
+      <th>Password</th>
+      <th>Product Bought</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  {% if a %}
+  <tbody>
+    <tr>
+      <td data-label="Name"><span>{{ a.vendorname }}</span></td>
+      <td data-label="Vendor ID"><span>{{ a.vendorid }}</span></td>
+      <td data-label="Email"><span>{{ a.email }}</span></td>
+      <td data-label="Password"><span>{{ a.vendorpassword }}</span></td>
+      <td data-label="Product Bought"><span>{{ a.productbrought }}</span></td>
+      <td class="actions">
+        <a href="/up_vendor/{{a.vendorid}}" class="action-btn update-btn">Update</a>
+        <a href="/delvendor/{{a.vendorid}}" class="action-btn delete-btn">Delete</a>
+      </td>
+    </tr>
+  </tbody>
+  {% else %}
+  <tbody>
+    {% for i in list %}
+    <tr>
+      <td data-label="Name"><span>{{ i.vendorname }}</span></td>
+      <td data-label="Vendor ID"><span>{{ i.vendorid }}</span></td>
+      <td data-label="Email"><span>{{ i.email }}</span></td>
+      <td data-label="Password"><span>{{ i.vendorpassword }}</span></td>
+      <td data-label="Product Bought"><span>{{ i.productbrought }}</span></td>
+      <td class="actions">
+        <a href="/up_vendor/{{i.vendorid}}" class="action-btn update-btn">Update</a>
+        <a href="/delvendor/{{i.vendorid}}" class="action-btn delete-btn">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  {% endif %}
+</table>
+
+</body>
+</html>

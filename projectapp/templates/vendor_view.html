@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product List - Flipkart Style</title>
+<style>
+  :root {
+    --card-w: 200px;
+    --img-h: 200px;
+    --gap: 20px;
+    --primary: #2874f0; /* Flipkart Blue */
+    --secondary: #f8f9fa;
+    --shadow: rgba(0,0,0,0.1);
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f1f3f6;
+    color: #333;
+  }
+
+  h1.page-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 24px;
+    color: #111;
+    font-weight: 700;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    justify-content: center;
+  }
+
+  .card {
+    width: var(--card-w);
+    background: var(--secondary);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px var(--shadow);
+  }
+
+  .card img {
+    width: 100%;
+    height: var(--img-h);
+    object-fit: contain;
+    background: #fff;
+    padding: 15px;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover img {
+    transform: scale(1.05);
+  }
+
+  .brand {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111;
+    margin: 6px 10px 2px;
+    text-align: center;
+  }
+
+  .description {
+    font-size: 13px;
+    color: #555;
+    margin: 0 10px 4px;
+    text-align: center;
+    line-height: 1.2em;
+    max-height: 2.4em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-camp: 2;
+  }
+
+  .category {
+    font-size: 12px;
+    color: #888;
+    margin: 2px 0;
+    text-align: center;
+  }
+
+  .price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 6px 0 10px;
+    text-align: center;
+  }
+
+  .actions {
+    width: 100%;
+    padding: 0 10px 10px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #fff;
+    background: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn:hover {
+    background: #0b59d1;
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 900px){
+    :root { --card-w: 160px; --img-h: 160px; }
+  }
+
+  @media (max-width: 600px){
+    :root { --card-w: 46%; --img-h: 180px; }
+  }
+
+  @media (max-width: 400px){
+    :root { --card-w: 90%; --img-h: 200px; }
+  }
+</style>
+</head>
+<body>
+  <h1 class="page-title">Products</h1>
+
+  <div class="container">
+    {% for i in products %}
+    <div class="card" aria-label="{{ i.product_brand }}">
+      <img src="{{ i.image.url }}" alt="{{ i.product_brand }} image" loading="lazy">
+      <div class="brand">{{ i.product_brand }}</div>
+      <div class="description">{{ i.description }}</div>
+      <div class="category">{{ i.category }}</div>
+      <div class="price">₹{{ i.price }}</div>
+      <div class="actions">
+        <a href="#" class="btn">Buy Now</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

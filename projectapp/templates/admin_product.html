@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    form {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 450px;
+      box-sizing: border-box;
+    }
+
+    form h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 22px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 10px 0 5px;
+      color: #444;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+      transition: border 0.3s;
+      box-sizing: border-box;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #fa5f05;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    input[type="file"] {
+      padding: 6px;
+    }
+
+    input[type="submit"] {
+      background: #fa5f05;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.3s;
+      width: 100%;
+      padding: 12px;
+    }
+
+    input[type="submit"]:hover {
+      background: #d84e04;
+    }
+
+    h1 {
+      margin-top: 20px;
+      color: rgb(252, 4, 4);
+      text-align: center;
+      font-size: 18px;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 600px) {
+      form {
+        padding: 20px;
+      }
+      form h2 {
+        font-size: 20px;
+      }
+      label {
+        font-size: 13px;
+      }
+      input, textarea {
+        font-size: 13px;
+        padding: 8px;
+      }
+      input[type="submit"] {
+        font-size: 15px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form action="/admin_product" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h2>Add Product</h2>
+
+    <label for="product_id">Product ID</label>
+    <input type="text" name="product_id" id="product_id" placeholder="Enter Product ID" required>
+
+    <label for="product_name">Product Name</label>
+    <input type="text" name="product_name" id="product_name" placeholder="Enter Product Name" required>
+
+    <label for="describtion">Description</label>
+    <textarea name="describtion" id="describtion" placeholder="Enter Description" required></textarea>
+
+    <label for="available_quantity">Available Quantity</label>
+    <input type="number" name="available_quantity" id="available_quantity" placeholder="Enter Available Quantity" required>
+
+    <label for="category">Category</label>
+    <input type="text" name="category" id="category" placeholder="Enter Category" required>
+
+    <label for="price">Price</label>
+    <input type="number" step="0.01" name="price" id="price" placeholder="Enter Price" required>
+
+    <label for="manufacture_date">Manufacture Date</label>
+    <input type="datetime-local" name="manufacture_date" id="manufacture_date" required>
+
+    <label for="image">Product Image</label>
+    <input type="file" name="image" id="image" required>
+
+    <label for="role">Role</label>
+    <input type="text" name="role" id="role" value="admin" placeholder="Enter Role" required>
+
+    <label for="uploaded_at">Uploaded At</label>
+    <input type="datetime-local" name="uploaded_at" id="uploaded_at" required>
+
+    <input type="submit" value="Submit Product">
+  </form>
+
+  <h1>{{msg}}</h1>
+</body>
+</html>

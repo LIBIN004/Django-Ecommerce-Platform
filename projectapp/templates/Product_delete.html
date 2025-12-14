@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Product</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f1f3f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    form {
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      box-sizing: border-box;
+    }
+
+    form h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #555;
+      font-size: 14px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #1976d2;
+      outline: none;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #e60000e5;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #e60000;
+      transform: scale(1.02);
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: #1976d2;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    a:hover {
+      color: #0d47a1;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      form {
+        padding: 20px;
+      }
+      input[type="submit"] {
+        font-size: 15px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form action="/product_delete" method="post">
+      {% csrf_token %}
+      <h2>Delete Product</h2>
+
+      <label for="product_id">Product ID</label>
+      <input type="text" id="product_id" name="product_id" value="{{a.product_id}}" readonly>
+
+      <label for="product_name">Product Name</label>
+      <input type="text" id="product_name" value="{{a.product_name}}" readonly>
+      {% if a.role == 'vendor' %}
+      <label for="vendor_id">Vendor ID</label>
+      <input type="text" id="vendor_id" value="{{a.vendor_id}}" readonly>
+      {% endif %}
+      <label for="role">Role</label>
+      <input type="text" id="role" value="{{a.role}}" readonly>
+
+      <input type="submit" value="Delete">
+      <a href="/display_product">Cancel</a>
+  </form>
+</body>
+</html>
